@@ -10,7 +10,7 @@ class Solution:
         for i in range(len(temperatures)):
 
             # Nothing is waiting, so day i just joins the stack
-            if not stack:
+            if not stack: 
                 stack.append(i)
             else:
                 # While day i is warmer than the day on top, that day has found its warmer day
