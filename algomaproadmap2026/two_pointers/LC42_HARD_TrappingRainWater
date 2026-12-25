@@ -1,0 +1,42 @@
+class Solution:
+    def trap(self, height: list[int]) -> int:
+
+        total = 0
+        
+        # max_left and max_right store the highest wall that have been seen left and right of index i
+        # We initialise both to 0 because at each end of the list, no walls have been seen yet, so the tallest walls left and right of their respective indices are 0 
+        max_left = 0
+        max_right = 0
+
+        # Initialise left and right pointers at both ends of the list
+        left_pointer = 0
+        right_pointer = len(height)-1
+
+        while left_pointer < right_pointer:
+
+            # The total amount of water at an index, is bounded by the shorter wall.
+            # The amount of water at each index is the difference between the shorter tallest wall left and right of it, and 0 is the answer is negative
+
+            if height[left_pointer] < height[right_pointer]:
+                total += max(0, max_left - height[left_pointer])
+
+                # Update the maximum height left of index left pointer ONLY after processing the amount of water at the current index. 
+                max_left = max(height[left_pointer], max_left)
+                left_pointer +=1
+            
+            else:
+                total += max(0, max_right - height[right_pointer])
+                max_right = max(height[right_pointer], max_right)
+                right_pointer -=1         
+
+        return total
+
+# Time Complexity: O(N), where N is the number of elements in height
+    # The while loop runs N-1 times -> simplifies to O(N)
+        # Each iteration of the while loop moves one pointer inwards, reducing the gap between the left and right pointers by 1 in each iteration
+        # Each run of the while loop does O(1) work
+    # Total = O(1) * O(N) = O(N)
+
+# Space Complexity: O(1)
+    # max_left, max_right, left_pointer, right_pointer, total take constant space in memory -> O(1)
+    # Total = O(1)

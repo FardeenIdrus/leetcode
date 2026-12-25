@@ -1,4 +1,6 @@
 .metals/metals.lock.db
 java_basics/Main.java
 __pycache__
+metals.log
+metals.mv.db
 
